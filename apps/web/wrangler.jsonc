@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "fcn-unimaid-web",
+  "name": "fellowship-of-christian-nurses",
   "main": ".open-next/worker.js",
   "account_id": "d255c031a99667fa01e3751672213772",
   "workers_dev": true,
