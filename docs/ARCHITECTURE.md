@@ -2,19 +2,19 @@
 
 ## Status
 
-The agreed product requirements are recorded in [Product Requirements](PRODUCT_REQUIREMENTS.md). The database foundation exists in the connected Supabase project. The web deployment project is provisioned, but the GitHub link and application source are not yet ready; no production deployment exists.
+The agreed product requirements are recorded in [Product Requirements](PRODUCT_REQUIREMENTS.md). The database foundation exists in the connected Supabase project. The web application is prepared for Cloudflare Workers using the OpenNext adapter; first production deployment requires the GitHub Actions secrets listed in [Cloudflare Deployment](CLOUDFLARE_DEPLOYMENT.md).
 
 ## System overview
 
 ```text
 Flutter (Android/iOS) ─┐
                          ├── Supabase: shared Auth + Postgres + APIs/realtime
-Next.js (web) ──────────┘
+Next.js (Cloudflare) ──┘
 
 Cloudinary: media/file storage and delivery
-GitHub: source control
+GitHub: source control and web deployment workflow
 Codemagic: mobile builds
-Vercel: web deployment
+Cloudflare Workers: web hosting and server runtime
 ```
 
 ## Responsibilities
@@ -25,9 +25,9 @@ Vercel: web deployment
 | Next.js | Responsive web client and admin dashboard |
 | Supabase | Shared identity, relational data, access control, APIs and realtime updates |
 | Cloudinary | Actual image, video, audio and raw/document asset storage and delivery |
-| GitHub | Versioned source, migrations and documentation |
+| GitHub | Versioned source, migrations, documentation and deployment automation |
 | Codemagic | Automated mobile builds |
-| Vercel | Web hosting and deployment |
+| Cloudflare Workers | Web hosting and Next.js server runtime through OpenNext |
 
 ## Product domains
 
@@ -69,10 +69,12 @@ Both clients use the same Supabase project and shared account system. Enforce au
 
 ## Build and deployment direction
 
-- Web: Next.js in `apps/web`, deployed to Vercel project `fcn-unimaid-web`.
+- Web: Next.js in `apps/web`, deployed to Cloudflare Workers with `@opennextjs/cloudflare`.
 - Mobile: Flutter builds automated through Codemagic.
 - Source of truth: this GitHub repository.
-- Vercel Git connection requires authorizing the private repository in the Vercel Git integration before automatic deployments can run.
+- GitHub Actions deploys the Worker after the required repository secrets are configured and changes reach `main`.
+
+See [Cloudflare Deployment](CLOUDFLARE_DEPLOYMENT.md) for setup and deployment instructions.
 
 ## Implementation sequence
 
